@@ -1,531 +1,531 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>New Tab</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfmBBsMMCnqv3OaAAAAlUlEQVQoz83PIQvCABQE4E+ZQxQGxpnMgvgXxoqoQVxZWTCvrPpjrDYXzBoG/jHDQBFXBe/BC3f3uHv8BxYSvS+2J7GAyEXReVi4iEg9xJ2G2ENK6SrsNISuSiq1wMDoJYwNQKBWsdOIHJwMtZ3OMjDR2BG7WVnKxGZmpnJzsHZv223k6Ns7Olq/onLb98/tbueT/T2ejsYUrwqCFKkAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjEtMDktMTRUMTU6MTE6NTQrMDA6MDCEo9THAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDE3LTA1LTExVDA4OjUzOjE4KzAwOjAwRp+EjgAAAABJRU5ErkJggg==">
-    <link rel="icon" type="image/png" sizes="16x16" media="(prefers-color-scheme: light)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfmBBsMMCnqv3OaAAAAlUlEQVQoz83PIQvCABQE4E+ZQxQGxpnMgvgXxoqoQVxZWTCvrPpjrDYXzBoG/jHDQBFXBe/BC3f3uHv8BxYSvS+2J7GAyEXReVi4iEg9xJ2G2ENK6SrsNISuSiq1wMDoJYwNQKBWsdOIHJwMtZ3OMjDR2BG7WVnKxGZmpnJzsHZv223k6Ns7Olq/onLb98/tbueT/T2ejsYUrwqCFKkAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjEtMDktMTRUMTU6MTE6NTQrMDA6MDCEo9THAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDE3LTA1LTExVDA4OjUzOjE4KzAwOjAwRp+EjgAAAABJRU5ErkJggg==">
-    <link rel="icon" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAJiS0dEAP+Hj8y/AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH6QQbCRUh+wpbcQAAALFJREFUKM+90SFuAlEUheHvvXRCQ8MkBIHBgxk3onVokgaJYDHsobI7qG3SoNgAhuAq2QCIpqpMeBWQMRAcXPufnHPvuSG5PtFdBIWhcEaCoYIoN9NzvmvSM5NHpa7FRfeFrjIa2NleFGztDKJM5SDTrMGTDBxUsmijo2nqzSPIvXsFLR2bB0t7L1Z+tDXw59M3eFZZhsRIy4dorI+1+Slq4tdXSMebE3UXqW4iEW7/rH+3ICa6+mb3XQAAAABJRU5ErkJggg==">
-    <style>
-      #prediction,body{font-family:monospace;font-size:1rem}
-      #prediction:not(:empty){opacity:1}
-      #prediction{background-color:#1d1d1d;color:#88c0d0cc;box-shadow:.1rem .1rem .7rem #151515;padding: 1rem 1.8rem 1rem 1.8rem;width:100%;margin:auto;opacity:0;border-radius: 0 0 .3rem .3rem;position:relative;z-index:-1}
-      .input-container input{all:unset;background-color:#151515;color:#6c99bb;border-radius:.3rem;box-shadow:.1rem .1rem .7rem #151515;padding:1.8rem;width:100%;margin:2rem auto 0;display:block}
-      .input-container:has(#prediction:not(:empty)) input{border-radius:.3rem .3rem 0 0}
-      .input-container{position:relative;width:100%}
-      body{width:56vw;margin:25vh auto;background-color:#2e3440;color:#d6dce8;overflow-y:hidden}
-      body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle, transparent 60%, #15151555 100%);}
-      input{margin:2rem auto}
-      li.highlight,li:hover{text-shadow:2px 2px 8px #fff;text-decoration:underline;cursor:pointer}
-      li{width:fit-content;float:left;margin:.3rem 1rem .3rem 0}
-      p,svg{vertical-align:middle}
-      svg{width:1rem;height:1rem;padding-right:.5rem}
-      ul{list-style:none;padding:0;height:30vh;mask-image:linear-gradient(180deg, #000 10%, transparent)}
-      ul:hover{mask-image:unset;height:unset}
-    </style>
-  </head>
-  <body>
-    <p id="datetime">
-      <svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="m12 8v4l3 3m6-3c0 4.9706-4.0294 9-9 9-4.97056 0-9-4.0294-9-9 0-4.97056 4.02944-9 9-9 4.9706 0 9 4.02944 9 9z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
-      </svg><span id="datetime-text"></span>
-    </p>
-    <div class="input-container">
-      <input type="text" id="queryInput" placeholder="Enter bookmark or search prefix..." autocomplete="off" autofocus>
-      <p id="prediction"></p>
-    </div>
-    <ul id="bookmarkList"></ul>
-    <script>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<title>New Tab</title>
+		<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfmBBsMMCnqv3OaAAAAlUlEQVQoz83PIQvCABQE4E+ZQxQGxpnMgvgXxoqoQVxZWTCvrPpjrDYXzBoG/jHDQBFXBe/BC3f3uHv8BxYSvS+2J7GAyEXReVi4iEg9xJ2G2ENK6SrsNISuSiq1wMDoJYwNQKBWsdOIHJwMtZ3OMjDR2BG7WVnKxGZmpnJzsHZv223k6Ns7Olq/onLb98/tbueT/T2ejsYUrwqCFKkAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjEtMDktMTRUMTU6MTE6NTQrMDA6MDCEo9THAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDE3LTA1LTExVDA4OjUzOjE4KzAwOjAwRp+EjgAAAABJRU5ErkJggg==">
+		<link rel="icon" type="image/png" sizes="16x16" media="(prefers-color-scheme: light)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfmBBsMMCnqv3OaAAAAlUlEQVQoz83PIQvCABQE4E+ZQxQGxpnMgvgXxoqoQVxZWTCvrPpjrDYXzBoG/jHDQBFXBe/BC3f3uHv8BxYSvS+2J7GAyEXReVi4iEg9xJ2G2ENK6SrsNISuSiq1wMDoJYwNQKBWsdOIHJwMtZ3OMjDR2BG7WVnKxGZmpnJzsHZv223k6Ns7Olq/onLb98/tbueT/T2ejsYUrwqCFKkAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjEtMDktMTRUMTU6MTE6NTQrMDA6MDCEo9THAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDE3LTA1LTExVDA4OjUzOjE4KzAwOjAwRp+EjgAAAABJRU5ErkJggg==">
+		<link rel="icon" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAJiS0dEAP+Hj8y/AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH6QQbCRUh+wpbcQAAALFJREFUKM+90SFuAlEUheHvvXRCQ8MkBIHBgxk3onVokgaJYDHsobI7qG3SoNgAhuAq2QCIpqpMeBWQMRAcXPufnHPvuSG5PtFdBIWhcEaCoYIoN9NzvmvSM5NHpa7FRfeFrjIa2NleFGztDKJM5SDTrMGTDBxUsmijo2nqzSPIvXsFLR2bB0t7L1Z+tDXw59M3eFZZhsRIy4dorI+1+Slq4tdXSMebE3UXqW4iEW7/rH+3ICa6+mb3XQAAAABJRU5ErkJggg==">
+		<style>
+#prediction,body{font-family:monospace;font-size:1rem}
+#prediction:not(:empty){opacity:1}
+#prediction{background-color:#1d1d1d;color:#88c0d0cc;box-shadow:.1rem .1rem .7rem #151515;padding: 1rem 1.8rem 1rem 1.8rem;width:100%;margin:auto;opacity:0;border-radius: 0 0 .3rem .3rem;position:relative;z-index:-1}
+.input-container input{all:unset;background-color:#151515;color:#6c99bb;border-radius:.3rem;box-shadow:.1rem .1rem .7rem #151515;padding:1.8rem;width:100%;margin:2rem auto 0;display:block}
+.input-container:has(#prediction:not(:empty)) input{border-radius:.3rem .3rem 0 0}
+.input-container{position:relative;width:100%}
+body{width:56vw;margin:25vh auto;background-color:#2e3440;color:#d6dce8;overflow-y:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle, transparent 60%, #15151555 100%);}
+input{margin:2rem auto}
+li.highlight,li:hover{text-shadow:2px 2px 8px #fff;text-decoration:underline;cursor:pointer}
+li{width:fit-content;float:left;margin:.3rem 1rem .3rem 0}
+p,svg{vertical-align:middle}
+svg{width:1rem;height:1rem;padding-right:.5rem}
+ul{list-style:none;padding:0;height:30vh;mask-image:linear-gradient(180deg, #000 10%, transparent)}
+ul:hover{mask-image:unset;height:unset}
+		</style>
+	</head>
+	<body>
+		<p id="datetime">
+		<svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+			<path d="m12 8v4l3 3m6-3c0 4.9706-4.0294 9-9 9-4.97056 0-9-4.0294-9-9 0-4.97056 4.02944-9 9-9 4.9706 0 9 4.02944 9 9z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+		</svg><span id="datetime-text"></span>
+		</p>
+		<div class="input-container">
+			<input type="text" id="queryInput" placeholder="Enter bookmark or search prefix..." autocomplete="off" autofocus>
+			<p id="prediction"></p>
+		</div>
+		<ul id="bookmarkList"></ul>
+		<script>
 
-      const subreddits = [
-      // sort:start
-      "2007scape",
-      "abruptchaos",
-      "anticonsumption",
-      "antiwork",
-      "architecturalrevival",
-      "askreddit",
-      "beermoneyuk",
-      "casualuk",
-      "catastrophicfailure",
-      "childrenfallingover",
-      "chrissimpsonsartist",
-      "collapse",
-      "comics",
-      "commandline",
-      "compoface",
-      "confusing_perspective",
-      "consoom",
-      "cozyplaces",
-      "cryptocurrency",
-      "cyberpunk",
-      "datahoarder",
-      "dataisbeautiful",
-      "designporn",
-      "disasterupdate",
-      "diyuk",
-      "donthelpjustfilm",
-      "earthporn",
-      "emulation",
-      "etymologymaps",
-      "explainlikeimfive",
-      "factorio",
-      "fpgagaming",
-      "fuckcars",
-      "gametrade",
-      "getnoted",
-      "goodnewsuk",
-      "hardwareswapuk",
-      "holdmyredbull",
-      "homeserver",
-      "idiotsincars",
-      "imaginarysliceoflife",
-      "irleastereggs",
-      "itsaunixsystem",
-      "justrolledintotheshop",
-      "kidsarefuckingstupid",
-      "leopardsatemyface",
-      "linux",
-      "linux_gaming",
-      "malelivingspace",
-      "mapporn",
-      "maybemaybemaybe",
-      "mechanical_gifs",
-      "minimalism",
-      "moralityscaling",
-      "moviedetails",
-      "moviesinthemaking",
-      "nixos",
-      "nonononoyes",
-      "norge",
-      "norsk",
-      "oddlyterrifying",
-      "orphancrushingmachine",
-      "outoftheloop",
-      "pareidolia",
-      "patientgamers",
-      "peterexplainsthejoke",
-      "piracy",
-      "pizzacrimes",
-      "praisethecameraman",
-      "prematuretruncation",
-      "prepperintel",
-      "printsf",
-      "programmerhumor",
-      "propagandaposters",
-      "scarysigns",
-      "schuylkillnotes",
-      "secondsketch",
-      "seedboxes",
-      "selfhosted",
-      "sffpc",
-      "shitamericanssay",
-      "shittyrobots",
-      "softwaregore",
-      "spottedonrightmove",
-      "stallmanwasright",
-      "startpages",
-      "stupidfood",
-      "suckless",
-      "terraria",
-      "thatsabooklight",
-      "theydidthemath",
-      "theyknew",
-      "tipofmytongue",
-      "todayilearned",
-      "tombstoning",
-      "trippinthroughtime",
-      "unixporn",
-      "vandwellers",
-      "wellthatsucks",
-      "whatcouldgowrong",
-      "whatisthisthing",
-      "windowsmodding",
-      "worldnews",
-      "youshouldknow"
-      // sort:end
-      ];
+			const subreddits = [
+				// sort:start
+				"2007scape",
+				"abruptchaos",
+				"anticonsumption",
+				"antiwork",
+				"architecturalrevival",
+				"askreddit",
+				"beermoneyuk",
+				"casualuk",
+				"catastrophicfailure",
+				"childrenfallingover",
+				"chrissimpsonsartist",
+				"collapse",
+				"comics",
+				"commandline",
+				"compoface",
+				"confusing_perspective",
+				"consoom",
+				"cozyplaces",
+				"cryptocurrency",
+				"cyberpunk",
+				"datahoarder",
+				"dataisbeautiful",
+				"designporn",
+				"disasterupdate",
+				"diyuk",
+				"donthelpjustfilm",
+				"earthporn",
+				"emulation",
+				"etymologymaps",
+				"explainlikeimfive",
+				"factorio",
+				"fpgagaming",
+				"fuckcars",
+				"gametrade",
+				"getnoted",
+				"goodnewsuk",
+				"hardwareswapuk",
+				"holdmyredbull",
+				"homeserver",
+				"idiotsincars",
+				"imaginarysliceoflife",
+				"irleastereggs",
+				"itsaunixsystem",
+				"justrolledintotheshop",
+				"kidsarefuckingstupid",
+				"leopardsatemyface",
+				"linux",
+				"linux_gaming",
+				"malelivingspace",
+				"mapporn",
+				"maybemaybemaybe",
+				"mechanical_gifs",
+				"minimalism",
+				"moralityscaling",
+				"moviedetails",
+				"moviesinthemaking",
+				"nixos",
+				"nonononoyes",
+				"norge",
+				"norsk",
+				"oddlyterrifying",
+				"orphancrushingmachine",
+				"outoftheloop",
+				"pareidolia",
+				"patientgamers",
+				"peterexplainsthejoke",
+				"piracy",
+				"pizzacrimes",
+				"praisethecameraman",
+				"prematuretruncation",
+				"prepperintel",
+				"printsf",
+				"programmerhumor",
+				"propagandaposters",
+				"scarysigns",
+				"schuylkillnotes",
+				"secondsketch",
+				"seedboxes",
+				"selfhosted",
+				"sffpc",
+				"shitamericanssay",
+				"shittyrobots",
+				"softwaregore",
+				"spottedonrightmove",
+				"stallmanwasright",
+				"startpages",
+				"stupidfood",
+				"suckless",
+				"terraria",
+				"thatsabooklight",
+				"theydidthemath",
+				"theyknew",
+				"tipofmytongue",
+				"todayilearned",
+				"tombstoning",
+				"trippinthroughtime",
+				"unixporn",
+				"vandwellers",
+				"wellthatsucks",
+				"whatcouldgowrong",
+				"whatisthisthing",
+				"windowsmodding",
+				"worldnews",
+				"youshouldknow"
+				// sort:end
+			];
 
-      const bookmarks = [
-      // sort:start
-      { name: "/g/ Technology", url: "https://boards.4channel.org/g/" },
-      { name: "/r/Roms Megathread", url: "https://r-roms.github.io/" },
-      { name: "Aftenposten", url: "https://www.aftenposten.no/" },
-      { name: "AuroraWatch", url: "https://aurorawatch.lancs.ac.uk/" },
-      { name: "Bank Holidays", url: "https://www.gov.uk/bank-holidays" },
-      { name: "BBC News", url: "https://www.bbc.co.uk/news" },
-      { name: "BBC Sport", url: "https://www.bbc.co.uk/sport" },
-      { name: "BestInvest Funds", url: "https://www.bestinvest.co.uk/v2/investment-search#/" },
-      { name: "Bitcoin Rainbow", url: "https://www.blockchaincenter.net/bitcoin-rainbow-chart/" },
-      { name: "BorgBase", url: "https://www.borgbase.com/repositories" },
-      { name: "ChatGPT", url: "https://chatgpt.com/" },
-      { name: "Claude", url: "https://claude.ai/" },
-      { name: "Cloudflare", url: "https://dash.cloudflare.com/" },
-      { name: "Codecademy", url: "https://www.codecademy.com/learn" },
-      { name: "CoinMarketCap Portfolio", url: "https://coinmarketcap.com/portfolio-tracker/" },
-      { name: "CryptoVision", url: "https://cryptovision.live/" },
-      { name: "CSS Minifier", url: "https://www.toptal.com/developers/cssminifier/" },
-      { name: "Diff Merge", url: "https://editor.mergely.com/" },
-      { name: "DrayTek Firmware", url: "https://fw.draytek.com.tw/" },
-      { name: "Drive Prices", url: "https://diskprices.com/?locale=uk" },
-      { name: "Duolingo", url: "https://www.duolingo.com/" },
-      { name: "Duolinguists", url: "https://duolinguists.wordpress.com/i-speak-english/" },
-      { name: "eBay Balance", url: "https://www.ebay.co.uk/mes/summary" },
-      { name: "eBay Dispatch", url: "https://www.ebay.co.uk/sh/ord/?filter=status%3AAWAITING_SHIPMENT" },
-      { name: "eBay Holiday", url: "https://www.ebay.co.uk/vac/timeaway" },
-      { name: "Emulation General Wiki", url: "https://emulation.gametechwiki.com/index.php/Main_Page" },
-      { name: "Epic Games", url: "https://store.epicgames.com/en-US/free-games" },
-      { name: "EpisodeFeed", url: "https://episodefeed.com/my-feed#currently-in-feed" },
-      { name: "Fanatical", url: "https://www.fanatical.com/en/" },
-      { name: "Filter Lists", url: "https://filterlists.com/" },
-      { name: "FitGirl", url: "https://fitgirl-repacks.site/" },
-      { name: "Flagle", url: "https://www.flagle.io/" },
-      { name: "Flight Radar 24", url: "https://www.flightradar24.com/" },
-      { name: "FreshRSS", url: "https://rss.minskio.co.uk/" },
-      { name: "Geography Quizes", url: "https://worldswire.com/" },
-      { name: "GitHub", url: "https://github.com/breadcat/" },
-      { name: "Google Keep", url: "https://keep.google.com/" },
-      { name: "HackerNews", url: "https://news.ycombinator.com/news" },
-      { name: "Hemnet", url: "https://www.hemnet.se/" },
-      { name: "Home AP", url: "https://192.168.1.2/" },
-      { name: "Home Router", url: "https://192.168.1.1/" },
-      { name: "Hugo Local", url: "http://127.0.0.1:1313/" },
-      { name: "IMDb Top 250", url: "https://www.imdb.com/chart/top" },
-      { name: "Jackbox", url: "https://jackbox.tv/" },
-      { name: "Japanese Class", url: "https://japaneseclass.jp/" },
-      { name: "JavaScript Minifier", url: "https://www.toptal.com/developers/javascript-minifier/" },
-      { name: "Klar Tale", url: "https://www.klartale.no/" },
-      { name: "Kodi", url: "http://kodi:kodi@192.168.1.6:8080/" },
-      { name: "Krillion", url: "https://krillion.io/" },
-      { name: "Limoncello", url: "https://drink.home.minskio.co.uk/" },
-      { name: "Linode", url: "https://cloud.linode.com/linodes" },
-      { name: "Lobsters", url: "https://lobste.rs/" },
-      { name: "Logical Increments", url: "https://www.logicalincrements.com/" },
-      { name: "Marine Traffic", url: "https://www.marinetraffic.com/" },
-      { name: "Meetup", url: "https://www.meetup.com/your-events/" },
-      { name: "Met Office Weather", url: "https://www.metoffice.gov.uk/public/weather/forecast/gcw9rrxn7" },
-      { name: "Minskio", url: "https://minskio.co.uk/" },
-      { name: "Mistral", url: "https://chat.mistral.ai/chat" },
-      { name: "Nault NANO Wallet", url: "https://nault.cc/" },
-      { name: "Nexo", url: "https://platform.nexo.io/" },
-      { name: "Noisli", url: "https://www.noisli.com/" },
-      { name: "Oracle", url: "https://cloud.oracle.com/compute/instances" },
-      { name: "Outlook", url: "https://outlook.office.com/mail/inbox" },
-      { name: "Paperspace", url: "https://console.paperspace.com/" },
-      { name: "PC Part Picker", url: "https://uk.pcpartpicker.com/list/" },
-      { name: "PkHex", url: "https://pkhex-web.github.io/" },
-      { name: "Pokedle", url: "https://pokedle.net/classic" },
-      { name: "Postcode Finder", url: "https://www.royalmail.com/find-a-postcode" },
-      { name: "Power Cut Map", url: "https://www.northernpowergrid.com/power-cuts-map" },
-      { name: "Prolific", url: "https://app.prolific.com" },
-      { name: "Public Directory", url: "https://pub.home.minskio.co.uk/" },
-      { name: "Radiooooo", url: "https://radiooooo.com/" },
-      { name: "Real Time Lightning Map", url: "https://www.lightningmaps.org/" },
-      { name: "Redactle", url: "https://redactle.net/" },
-      { name: "Reddit", url: "https://reddit.com/r/" + subreddits.join("+") + "/" },
-      { name: "Rightmove", url: "https://www.rightmove.co.uk/" },
-      { name: "Showcase", url: "https://www.showcasecinemas.co.uk/showtimes/showcase-cinema-de-lux-leeds" },
-      { name: "Silverbullet", url: "https://notes.minskio.co.uk/" },
-      { name: "Sliding Puzzle Solver", url: "https://jweilhammer.github.io/sliding-puzzle-solver/" },
-      { name: "Spotify", url: "https://open.spotify.com/" },
-      { name: "SQLite Viewer", url: "https://sqliteviewer.app/" },
-      { name: "Stable Tracker", url: "https://newtrackon.com/list" },
-      { name: "Stagit", url: "https://git.minskio.co.uk/" },
-      { name: "Stromboli", url: "https://stream.home.minskio.co.uk/" },
-      { name: "Suckless", url: "https://suckless.org/" },
-      { name: "Syncthing", url: "http://127.0.0.1:8384/" },
-      { name: "Telegram", url: "https://web.telegram.org/k/" },
-      { name: "Teleport Map", url: "https://oldschool.runescape.wiki/images/Teleport_map.jpg" },
-      { name: "Time Zone Map", url: "https://upload.wikimedia.org/wikipedia/commons/e/ec/World_Time_Zones_Map.svg" },
-      { name: "Timer", url: "https://pub.minskio.co.uk/.timer/" },
-      { name: "Tradle", url: "https://tradle.net/" },
-      { name: "Transmission", url: "https://tor.minskio.co.uk" },
-      { name: "Traveline Route Planner", url: "https://www.traveline.info/" },
-      { name: "TTS NaturalReader", url: "https://www.naturalreaders.com/online/" },
-      { name: "Tynan Portfolio", url: "https://dashboard.m1finance.com/share/H4sIAAAAAAACA53PzwuCMBQH8H9F3jUP05JK6BDYUSXQIiJirMea2RJdiMn-99ah0y6r43t8P-_HCGpoEGKQ2J8bgeCDpPdPoxgkld66rr09UnXF1gtJSCYm0NWCYQfxcQT1gHj8juiQPVuhBhMRF1OXZJfkFY-yqlyB9qHBlqFUlJtwMNO-K39tLb501Lc-LZilp-SH5anFF466DLNkY38euN9eHWxOfuD8_-08ygubz_VJvwFVDPxOMwIAAA?referrerCode=5QM0YPa-0rCz" },
-      { name: "Unifi Portal", url: "https://unifi.ui.com/" },
-      { name: "unRPA", url: "https://im7mortal.github.io/unrpa/" },
-      { name: "Unsplash", url: "https://unsplash.com/" },
-      { name: "VaultWarden", url: "https://pass.minskio.co.uk/" },
-      { name: "Vehicle Enquiry", url: "https://vehicleenquiry.service.gov.uk/" },
-      { name: "Ventu Sky", url: "https://www.ventusky.com/" },
-      { name: "Vidyaplace Wiki", url: "http://vscape.wikidot.com/" },
-      { name: "Vidyaplace", url: "https://vidyaplace.org/" },
-      { name: "Vuniper", url: "https://vuniper.com/movies" },
-      { name: "W3C validator", url: "https://validator.w3.org/" },
-      { name: "Walk Mapper", url: "https://onthegomap.com/" },
-      { name: "Webex Admin", url: "https://admin.webex.com/" },
-      { name: "Weight Tracker", url: "https://weight.home.minskio.co.uk/" },
-      { name: "WhatsApp", url: "https://web.whatsapp.com/" },
-      { name: "WikiQuote Random", url: "https://en.wikiquote.org/wiki/Special:Random" },
-      { name: "Winget", url: "https://winstall.app/apps/" },
-      { name: "Wordle", url: "https://www.nytimes.com/games/wordle/index.html" },
-      { name: "Worldle", url: "https://worldle.teuteuf.fr/" },
-      { name: "Zoho Mail", url: "https://mail.zoho.eu/zm/#mail" },
-      { name: "Zoho Sheets", url: "https://sheet.zoho.eu/spreadsheets" },
-      { name: "Zoopla", url: "https://www.zoopla.co.uk/" }
-      // sort:end
-      ];
+			const bookmarks = [
+				// sort:start
+				{ name: "/g/ Technology", url: "https://boards.4channel.org/g/" },
+				{ name: "/r/Roms Megathread", url: "https://r-roms.github.io/" },
+				{ name: "Aftenposten", url: "https://www.aftenposten.no/" },
+				{ name: "AuroraWatch", url: "https://aurorawatch.lancs.ac.uk/" },
+				{ name: "Bank Holidays", url: "https://www.gov.uk/bank-holidays" },
+				{ name: "BBC News", url: "https://www.bbc.co.uk/news" },
+				{ name: "BBC Sport", url: "https://www.bbc.co.uk/sport" },
+				{ name: "BestInvest Funds", url: "https://www.bestinvest.co.uk/v2/investment-search#/" },
+				{ name: "Bitcoin Rainbow", url: "https://www.blockchaincenter.net/bitcoin-rainbow-chart/" },
+				{ name: "BorgBase", url: "https://www.borgbase.com/repositories" },
+				{ name: "ChatGPT", url: "https://chatgpt.com/" },
+				{ name: "Claude", url: "https://claude.ai/" },
+				{ name: "Cloudflare", url: "https://dash.cloudflare.com/" },
+				{ name: "Codecademy", url: "https://www.codecademy.com/learn" },
+				{ name: "CoinMarketCap Portfolio", url: "https://coinmarketcap.com/portfolio-tracker/" },
+				{ name: "CryptoVision", url: "https://cryptovision.live/" },
+				{ name: "CSS Minifier", url: "https://www.toptal.com/developers/cssminifier/" },
+				{ name: "Diff Merge", url: "https://editor.mergely.com/" },
+				{ name: "DrayTek Firmware", url: "https://fw.draytek.com.tw/" },
+				{ name: "Drive Prices", url: "https://diskprices.com/?locale=uk" },
+				{ name: "Duolingo", url: "https://www.duolingo.com/" },
+				{ name: "Duolinguists", url: "https://duolinguists.wordpress.com/i-speak-english/" },
+				{ name: "eBay Balance", url: "https://www.ebay.co.uk/mes/summary" },
+				{ name: "eBay Dispatch", url: "https://www.ebay.co.uk/sh/ord/?filter=status%3AAWAITING_SHIPMENT" },
+				{ name: "eBay Holiday", url: "https://www.ebay.co.uk/vac/timeaway" },
+				{ name: "Emulation General Wiki", url: "https://emulation.gametechwiki.com/index.php/Main_Page" },
+				{ name: "Epic Games", url: "https://store.epicgames.com/en-US/free-games" },
+				{ name: "EpisodeFeed", url: "https://episodefeed.com/my-feed#currently-in-feed" },
+				{ name: "Fanatical", url: "https://www.fanatical.com/en/" },
+				{ name: "Filter Lists", url: "https://filterlists.com/" },
+				{ name: "FitGirl", url: "https://fitgirl-repacks.site/" },
+				{ name: "Flagle", url: "https://www.flagle.io/" },
+				{ name: "Flight Radar 24", url: "https://www.flightradar24.com/" },
+				{ name: "FreshRSS", url: "https://rss.minskio.co.uk/" },
+				{ name: "Geography Quizes", url: "https://worldswire.com/" },
+				{ name: "GitHub", url: "https://github.com/breadcat/" },
+				{ name: "Google Keep", url: "https://keep.google.com/" },
+				{ name: "HackerNews", url: "https://news.ycombinator.com/news" },
+				{ name: "Hemnet", url: "https://www.hemnet.se/" },
+				{ name: "Home AP", url: "https://192.168.1.2/" },
+				{ name: "Home Router", url: "https://192.168.1.1/" },
+				{ name: "Hugo Local", url: "http://127.0.0.1:1313/" },
+				{ name: "IMDb Top 250", url: "https://www.imdb.com/chart/top" },
+				{ name: "Jackbox", url: "https://jackbox.tv/" },
+				{ name: "Japanese Class", url: "https://japaneseclass.jp/" },
+				{ name: "JavaScript Minifier", url: "https://www.toptal.com/developers/javascript-minifier/" },
+				{ name: "Klar Tale", url: "https://www.klartale.no/" },
+				{ name: "Kodi", url: "http://kodi:kodi@192.168.1.6:8080/" },
+				{ name: "Krillion", url: "https://krillion.io/" },
+				{ name: "Limoncello", url: "https://drink.home.minskio.co.uk/" },
+				{ name: "Linode", url: "https://cloud.linode.com/linodes" },
+				{ name: "Lobsters", url: "https://lobste.rs/" },
+				{ name: "Logical Increments", url: "https://www.logicalincrements.com/" },
+				{ name: "Marine Traffic", url: "https://www.marinetraffic.com/" },
+				{ name: "Meetup", url: "https://www.meetup.com/your-events/" },
+				{ name: "Met Office Weather", url: "https://www.metoffice.gov.uk/public/weather/forecast/gcw9rrxn7" },
+				{ name: "Minskio", url: "https://minskio.co.uk/" },
+				{ name: "Mistral", url: "https://chat.mistral.ai/chat" },
+				{ name: "Nault NANO Wallet", url: "https://nault.cc/" },
+				{ name: "Nexo", url: "https://platform.nexo.io/" },
+				{ name: "Noisli", url: "https://www.noisli.com/" },
+				{ name: "Oracle", url: "https://cloud.oracle.com/compute/instances" },
+				{ name: "Outlook", url: "https://outlook.office.com/mail/inbox" },
+				{ name: "Paperspace", url: "https://console.paperspace.com/" },
+				{ name: "PC Part Picker", url: "https://uk.pcpartpicker.com/list/" },
+				{ name: "PkHex", url: "https://pkhex-web.github.io/" },
+				{ name: "Pokedle", url: "https://pokedle.net/classic" },
+				{ name: "Postcode Finder", url: "https://www.royalmail.com/find-a-postcode" },
+				{ name: "Power Cut Map", url: "https://www.northernpowergrid.com/power-cuts-map" },
+				{ name: "Prolific", url: "https://app.prolific.com" },
+				{ name: "Public Directory", url: "https://pub.home.minskio.co.uk/" },
+				{ name: "Radiooooo", url: "https://radiooooo.com/" },
+				{ name: "Real Time Lightning Map", url: "https://www.lightningmaps.org/" },
+				{ name: "Redactle", url: "https://redactle.net/" },
+				{ name: "Reddit", url: "https://reddit.com/r/" + subreddits.join("+") + "/" },
+				{ name: "Rightmove", url: "https://www.rightmove.co.uk/" },
+				{ name: "Showcase", url: "https://www.showcasecinemas.co.uk/showtimes/showcase-cinema-de-lux-leeds" },
+				{ name: "Silverbullet", url: "https://notes.minskio.co.uk/" },
+				{ name: "Sliding Puzzle Solver", url: "https://jweilhammer.github.io/sliding-puzzle-solver/" },
+				{ name: "Spotify", url: "https://open.spotify.com/" },
+				{ name: "SQLite Viewer", url: "https://sqliteviewer.app/" },
+				{ name: "Stable Tracker", url: "https://newtrackon.com/list" },
+				{ name: "Stagit", url: "https://git.minskio.co.uk/" },
+				{ name: "Stromboli", url: "https://stream.home.minskio.co.uk/" },
+				{ name: "Suckless", url: "https://suckless.org/" },
+				{ name: "Syncthing", url: "http://127.0.0.1:8384/" },
+				{ name: "Telegram", url: "https://web.telegram.org/k/" },
+				{ name: "Teleport Map", url: "https://oldschool.runescape.wiki/images/Teleport_map.jpg" },
+				{ name: "Time Zone Map", url: "https://upload.wikimedia.org/wikipedia/commons/e/ec/World_Time_Zones_Map.svg" },
+				{ name: "Timer", url: "https://pub.minskio.co.uk/.timer/" },
+				{ name: "Tradle", url: "https://tradle.net/" },
+				{ name: "Transmission", url: "https://tor.minskio.co.uk" },
+				{ name: "Traveline Route Planner", url: "https://www.traveline.info/" },
+				{ name: "TTS NaturalReader", url: "https://www.naturalreaders.com/online/" },
+				{ name: "Tynan Portfolio", url: "https://dashboard.m1finance.com/share/H4sIAAAAAAACA53PzwuCMBQH8H9F3jUP05JK6BDYUSXQIiJirMea2RJdiMn-99ah0y6r43t8P-_HCGpoEGKQ2J8bgeCDpPdPoxgkld66rr09UnXF1gtJSCYm0NWCYQfxcQT1gHj8juiQPVuhBhMRF1OXZJfkFY-yqlyB9qHBlqFUlJtwMNO-K39tLb501Lc-LZilp-SH5anFF466DLNkY38euN9eHWxOfuD8_-08ygubz_VJvwFVDPxOMwIAAA?referrerCode=5QM0YPa-0rCz" },
+				{ name: "Unifi Portal", url: "https://unifi.ui.com/" },
+				{ name: "unRPA", url: "https://im7mortal.github.io/unrpa/" },
+				{ name: "Unsplash", url: "https://unsplash.com/" },
+				{ name: "VaultWarden", url: "https://pass.minskio.co.uk/" },
+				{ name: "Vehicle Enquiry", url: "https://vehicleenquiry.service.gov.uk/" },
+				{ name: "Ventu Sky", url: "https://www.ventusky.com/" },
+				{ name: "Vidyaplace Wiki", url: "http://vscape.wikidot.com/" },
+				{ name: "Vidyaplace", url: "https://vidyaplace.org/" },
+				{ name: "Vuniper", url: "https://vuniper.com/movies" },
+				{ name: "W3C validator", url: "https://validator.w3.org/" },
+				{ name: "Walk Mapper", url: "https://onthegomap.com/" },
+				{ name: "Webex Admin", url: "https://admin.webex.com/" },
+				{ name: "Weight Tracker", url: "https://weight.home.minskio.co.uk/" },
+				{ name: "WhatsApp", url: "https://web.whatsapp.com/" },
+				{ name: "WikiQuote Random", url: "https://en.wikiquote.org/wiki/Special:Random" },
+				{ name: "Winget", url: "https://winstall.app/apps/" },
+				{ name: "Wordle", url: "https://www.nytimes.com/games/wordle/index.html" },
+				{ name: "Worldle", url: "https://worldle.teuteuf.fr/" },
+				{ name: "Zoho Mail", url: "https://mail.zoho.eu/zm/#mail" },
+				{ name: "Zoho Sheets", url: "https://sheet.zoho.eu/spreadsheets" },
+				{ name: "Zoopla", url: "https://www.zoopla.co.uk/" }
+				// sort:end
+			];
 
-      const commandMap = {
-      // sort:start
-      a: {base: "https://www.amazon.co.uk/",query: "https://www.amazon.co.uk/s?k={q}"},
-      abb: {base: "http://audiobookbay.fi/",query: "http://audiobookbay.fi/?s={q}"},
-      alp: {base: "https://pkgs.alpinelinux.org/packages?name=&branch=edge&arch=x86_64",query: "https://pkgs.alpinelinux.org/packages?branch=edge&arch=x86_64&name={q}"},
-      anna: {base: "https://annas-archive.org/",query: "https://annas-archive.org/search?q={q}"},
-      ans: {base: "https://galaxy.ansible.com/", query: "https://galaxy.ansible.com/search?deprecated=false&keywords={q}"},
-      ap: {base: "https://www.archlinux.org/packages/", query: "https://www.archlinux.org/packages/?sort=&q={q}"},
-      archive: {base: "https://web.archive.org/", query: "https://web.archive.org/web/*/{q}"},
-      aur: {base: "https://aur.archlinux.org/packages/", query: "https://aur.archlinux.org/packages/?O=0&K={q}"},
-      aw: {base: "https://wiki.archlinux.org/", query: "https://wiki.archlinux.org/index.php?title=Special:Search&search={q}"},
-      cb: {base: "https://comicvine.gamespot.com/", query: "https://comicvine.gamespot.com/search/?q={q}"},
-      cg: {base: "https://www.coingecko.com/", query: "https://www.coingecko.com/en/coins/{q}"},
-      choco: {base: "https://chocolatey.org/packages", query: "https://chocolatey.org/packages?q={q}"},
-      cron: {base: "https://crontab.guru/", query: "https://crontab.guru/#{q}"},
-      d: {base: "https://start.duckduckgo.com/", query: "https://start.duckduckgo.com/?q={q}"},
-      deb: {base: "https://packages.debian.org/", query: "https://packages.debian.org/{q}"},
-      dock: {base: "https://hub.docker.com/", query: "https://hub.docker.com/search/?pullCount=1&q={q}"},
-      down: {base: "https://downforeveryoneorjustme.com/", query: "https://downforeveryoneorjustme.com/{q}"},
-      e: {base: "https://www.ebay.co.uk/", query: "https://www.ebay.co.uk/sch/i.html?_nkw={q}"},
-      emu: {base: "https://emulation.gametechwiki.com/index.php", query: "https://emulation.gametechwiki.com/index.php?title=Special:Search&search={q}"},
-      f: {base: "https://f-droid.org/", query: "https://search.f-droid.org/?lang=en&q={q}"},
-      fast: {base: "https://fast.com/"},
-      g: {base: "https://www.google.co.uk", query: "https://www.google.co.uk/search?udm=14&q={q}"},
-      gamma: {base: "https://www.gamma-portal.com/framework/home.jspa", query: "https://www.gamma-portal.com/voip/ipdc/searchInput.jspa#{q}"},
-      ge: {base: "https://www.ge-tracker.com/",query: "https://www.ge-tracker.com/names/{q}"},
-      gf: {base: "https://gamefaqs.gamespot.com/", query: "https://gamefaqs.gamespot.com/search?game={q}"},
-      gist: {base: "https://gist.github.com/", query: "https://gist.github.com/search?utf8=%E2%9C%93&q={q}"},
-      git: {base: "https://github.com/", query: "https://github.com/search?q={q}"},
-      gl: {base: "https://www.google.co.uk", query: "https://www.google.co.uk/search?btnI=1&q={q}"},
-      gm: {base: "https://www.google.co.uk/maps/", query: "https://www.google.co.uk/maps/search/{q}"},
-      gmt: {base: "https://www.google.co.uk/maps/",query: "https://www.google.co.uk/maps/dir/Brighouse/{q}/Brighouse/"},
-      gog: {base: "https://www.gog.com/", query: "https://www.gog.com/games?query={q}"},
-      gogg: {base: "https://gog-games.to/", query: "https://gog-games.to/?search={q}"},
-      gr: {base: "https://www.goodreads.com/", query: "https://www.goodreads.com/search?utf8=%E2%9C%93&q={q}"},
-      gum: {base: "https://www.gumtree.com/", query: "https://www.gumtree.com/search?q={q}&search_location=Brighouse&distance=30"},
-      hm: {base: "https://home-manager-options.extranix.com", query: "https://home-manager-options.extranix.com/?query={q}"},
-      i: {base: "https://images.google.co.uk/", query: "https://www.google.co.uk/search?tbm=isch&q={q}"},
-      im: {base: "https://imdb.com/", query: "https://www.imdb.com/find?ref_=nv_sr_fn&s=all&q={q}"},
-      ip: {base: "https://ip.minskio.co.uk/", query: "https://www.ip2location.com/demo/{q}"},
-      ipl: {base: "https://www.bbc.co.uk/iplayer/", query: "https://www.bbc.co.uk/iplayer/search?q={q}"},
-      jack: {base: "https://jack.minskio.co.uk", query: "https://jack.minskio.co.uk/UI/Dashboard#search={q}"},
-      last: {base: "https://www.last.fm/", query: "https://www.last.fm/search?q={q}"},
-      lut: {base: "https://lutris.net/", query: "https://lutris.net/games?q={q}"},
-      m: {base: "https://wego.here.com/", query: "https://wego.here.com/search/{q}"},
-      mac: {base: "https://macvendors.com/", query: "https://api.macvendors.com/{q}"},
-      man: {base: "https://man.archlinux.org/", query: "https://man.archlinux.org/search?go=Go&q={q}"},
-      mb: {base: "https://musicbrainz.org/", query: "https://musicbrainz.org/search?type=artist&limit=100&method=indexed&query={q}"},
-      mx: {base: "https://mxtoolbox.com/SuperTool.aspx", query: "https://mxtoolbox.com/SuperTool.aspx?action={q}"},
-      nitter: {base: "https://nitter.net/", query: "https://nitter.net/search?f=users&q={q}"},
-      nix: {base: "https://nixos.org/", query: "https://search.nixos.org/packages?query={q}"},
-      nixo: {base: "https://search.nixos.org/options", query: "https://search.nixos.org/options?query={q}"},
-      no: {base: "https://enno.dict.cc/", query: "https://enno.dict.cc/?s={q}"},
-      notes: {base: "https://notes.minskio.co.uk/"},
-      nyaa: {base: "https://nyaa.si/", query: "https://nyaa.si/?s=seeders&o=desc&q={q}"},
-      obt: {base: "https://apps.obtainium.imranr.dev/", query: "https://apps.obtainium.imranr.dev/apps?q={q}"},
-      osm: {base: "https://www.openstreetmap.org/", query: "https://www.openstreetmap.org/search?query={q}"},
-      osrs: {base: "https://oldschool.runescape.wiki/", query: "https://oldschool.runescape.wiki/?title=Special%3ASearch&search={q}"},
-      pass: {base: "https://pass.minskio.co.uk/"},
-      pay: {base: "https://12ft.io/", query: "https://12ft.io/{q}"},
-      pc: {base: "https://pcgamingwiki.com/w/index.php", query: "https://pcgamingwiki.com/w/index.php?title=Special:Search&search={q}"},
-      pix: {base: "https://www.pixnoy.com/", query: "https://www.pixnoy.com/profile/{q}/"},
-      play: {base: "https://play.google.com/store/", query: "https://play.google.com/store/search?c=apps&q={q}"},
-      proton: {base: "https://protondb.com/explore", query: "https://protondb.com/search?q={q}"},
-      ps3: {base: "https://rpcs3.net/", query: "https://rpcs3.net/compatibility?g={q}#jump"},
-      rfc: {base: "https://datatracker.ietf.org/", query: "https://datatracker.ietf.org/doc/search?rfcs=on&name={q}"},
-      rs3: {base: "https://runescape.wiki/", query: "https://runescape.wiki/?title=Special%3ASearch&go=Go&search={q}"},
-      rshs: {base: "https://secure.runescape.com/m=hiscore_oldschool/", query: "https://secure.runescape.com/m=hiscore_oldschool/hiscorepersonal?user1={q}"},
-      rss: {base: "https://rss.minskio.co.uk/"},
-      rt: {base: "https://www.rottentomatoes.com/", query: "https://www.rottentomatoes.com/search/?search={q}"},
-      s: {base: "https://store.steampowered.com/", query: "https://store.steampowered.com/search/?term={q}"},
-      sc: {base: "https://github.com/koalaman/shellcheck/", query: "https://github.com/koalaman/shellcheck/wiki/{q}"},
-      skey: {base: "https://store.steampowered.com/", query: "https://store.steampowered.com/account/registerkey?key={q}"},
-      spot: {base: "https://open.spotify.com/", query: "https://open.spotify.com/search/{q}"},
-      srx: {base: "https://searx.be/", query: "https://searx.be/?q={q}"},
-      ss: {base: "https://steamspy.com/", query: "https://steamspy.com/search.php?s={q}"},
-      st: {base: "https://www.startpage.com/", query: "https://www.startpage.com/do/metasearch.pl?query={q}"},
-      svg: {base: "https://freesvgicons.com/", query: "https://freesvgicons.com/search?q={q}&collectionId=fluent"},
-      t: {base: "https://tineye.com/", query: "https://tineye.com/parse?url={q}"},
-      tm: {base: "https://www.themoviedb.org/", query: "https://www.themoviedb.org/search?query={q}"},
-      tmc: {base: "https://login.themilesconsultancy.com/Driver/TripSummary.aspx"},
-      tmt: {base: "https://www.themoviedb.org/", query: "https://www.themoviedb.org/search/tv?query={q}"},
-      todo: {base: "https://todo.minskio.co.uk/"},
-      tr: {base: "https://translate.google.com/", query: "https://translate.google.com/?sl=auto&tl=en&text={q}"},
-      track: {base: "https://www.royalmail.com/track-your-item", query: "https://www.royalmail.com/track-your-item#/tracking-results/{q}"},
-      tv: {base: "https://www.thetvdb.com/", query: "https://www.thetvdb.com/search?query={q}"},
-      tvt: {base: "https://tvtropes.org/", query: "https://tvtropes.org/pmwiki/search_result.php?q={q}"},
-      ud: {base: "https://www.urbandictionary.com/", query: "https://www.urbandictionary.com/define.php?term={q}"},
-      ujs: {base: "https://greasyfork.org/en/scripts", query: "https://greasyfork.org/en/scripts?q={q}"},
-      valid: {base: "https://validator.w3.org/nu/", query: "https://validator.w3.org/nu/?doc={q}"},
-      vhs: {base: "https://vidyaplace.org/highscores", query: "https://vidyaplace.org/highscores?player={q}"},
-      w3c: {base: "https://validator.w3.org/", query: "https://validator.w3.org/nu/?doc={q}"},
-      w3w: {base: "https://what3words.com/",query: "https://what3words.com/{q}"},
-      w: {base: "https://en.wikipedia.org/w/index.php", query: "https://en.wikipedia.org/w/index.php?title=Special:Search&search={q}"},
-      wa: {base: "https://www.wolframalpha.com/", query: "https://www.wolframalpha.com/input/?i={q}"},
-      whois: {base: "https://whois.gandi.net/", query: "https://whois.gandi.net/en/results?search={q}"},
-      wikt: {base: "https://en.wiktionary.org/w/index.php", query: "https://en.wiktionary.org/w/index.php?title=Special:Search&search={q}"},
-      wiktno: {base: "https://no.wiktionary.org/w/index.php", query: "https://no.wiktionary.org/w/index.php?title=Special:Search&search={q}"},
-      wine: {base: "https://www.winehq.org/",query: "https://www.winehq.org/search?q={q}"},
-      wno: {base: "https://no.wikipedia.org/w/index.php",query: "https://no.wikipedia.org/w/index.php?title=Special:Search&search={q}"},
-      y: {base: "https://www.youtube.com/",query: "https://www.youtube.com/results?search_query={q}"}
-      // sort:end
-      };
+			const commandMap = {
+				// sort:start
+				a: {base: "https://www.amazon.co.uk/",query: "https://www.amazon.co.uk/s?k={q}"},
+				abb: {base: "http://audiobookbay.fi/",query: "http://audiobookbay.fi/?s={q}"},
+				alp: {base: "https://pkgs.alpinelinux.org/packages?name=&branch=edge&arch=x86_64",query: "https://pkgs.alpinelinux.org/packages?branch=edge&arch=x86_64&name={q}"},
+				anna: {base: "https://annas-archive.org/",query: "https://annas-archive.org/search?q={q}"},
+				ans: {base: "https://galaxy.ansible.com/", query: "https://galaxy.ansible.com/search?deprecated=false&keywords={q}"},
+				ap: {base: "https://www.archlinux.org/packages/", query: "https://www.archlinux.org/packages/?sort=&q={q}"},
+				archive: {base: "https://web.archive.org/", query: "https://web.archive.org/web/*/{q}"},
+				aur: {base: "https://aur.archlinux.org/packages/", query: "https://aur.archlinux.org/packages/?O=0&K={q}"},
+				aw: {base: "https://wiki.archlinux.org/", query: "https://wiki.archlinux.org/index.php?title=Special:Search&search={q}"},
+				cb: {base: "https://comicvine.gamespot.com/", query: "https://comicvine.gamespot.com/search/?q={q}"},
+				cg: {base: "https://www.coingecko.com/", query: "https://www.coingecko.com/en/coins/{q}"},
+				choco: {base: "https://chocolatey.org/packages", query: "https://chocolatey.org/packages?q={q}"},
+				cron: {base: "https://crontab.guru/", query: "https://crontab.guru/#{q}"},
+				d: {base: "https://start.duckduckgo.com/", query: "https://start.duckduckgo.com/?q={q}"},
+				deb: {base: "https://packages.debian.org/", query: "https://packages.debian.org/{q}"},
+				dock: {base: "https://hub.docker.com/", query: "https://hub.docker.com/search/?pullCount=1&q={q}"},
+				down: {base: "https://downforeveryoneorjustme.com/", query: "https://downforeveryoneorjustme.com/{q}"},
+				e: {base: "https://www.ebay.co.uk/", query: "https://www.ebay.co.uk/sch/i.html?_nkw={q}"},
+				emu: {base: "https://emulation.gametechwiki.com/index.php", query: "https://emulation.gametechwiki.com/index.php?title=Special:Search&search={q}"},
+				f: {base: "https://f-droid.org/", query: "https://search.f-droid.org/?lang=en&q={q}"},
+				fast: {base: "https://fast.com/"},
+				g: {base: "https://www.google.co.uk", query: "https://www.google.co.uk/search?udm=14&q={q}"},
+				gamma: {base: "https://www.gamma-portal.com/framework/home.jspa", query: "https://www.gamma-portal.com/voip/ipdc/searchInput.jspa#{q}"},
+				ge: {base: "https://www.ge-tracker.com/",query: "https://www.ge-tracker.com/names/{q}"},
+				gf: {base: "https://gamefaqs.gamespot.com/", query: "https://gamefaqs.gamespot.com/search?game={q}"},
+				gist: {base: "https://gist.github.com/", query: "https://gist.github.com/search?utf8=%E2%9C%93&q={q}"},
+				git: {base: "https://github.com/", query: "https://github.com/search?q={q}"},
+				gl: {base: "https://www.google.co.uk", query: "https://www.google.co.uk/search?btnI=1&q={q}"},
+				gm: {base: "https://www.google.co.uk/maps/", query: "https://www.google.co.uk/maps/search/{q}"},
+				gmt: {base: "https://www.google.co.uk/maps/",query: "https://www.google.co.uk/maps/dir/Brighouse/{q}/Brighouse/"},
+				gog: {base: "https://www.gog.com/", query: "https://www.gog.com/games?query={q}"},
+				gogg: {base: "https://gog-games.to/", query: "https://gog-games.to/?search={q}"},
+				gr: {base: "https://www.goodreads.com/", query: "https://www.goodreads.com/search?utf8=%E2%9C%93&q={q}"},
+				gum: {base: "https://www.gumtree.com/", query: "https://www.gumtree.com/search?q={q}&search_location=Brighouse&distance=30"},
+				hm: {base: "https://home-manager-options.extranix.com", query: "https://home-manager-options.extranix.com/?query={q}"},
+				i: {base: "https://images.google.co.uk/", query: "https://www.google.co.uk/search?tbm=isch&q={q}"},
+				im: {base: "https://imdb.com/", query: "https://www.imdb.com/find?ref_=nv_sr_fn&s=all&q={q}"},
+				ip: {base: "https://ip.minskio.co.uk/", query: "https://www.ip2location.com/demo/{q}"},
+				ipl: {base: "https://www.bbc.co.uk/iplayer/", query: "https://www.bbc.co.uk/iplayer/search?q={q}"},
+				jack: {base: "https://jack.minskio.co.uk", query: "https://jack.minskio.co.uk/UI/Dashboard#search={q}"},
+				last: {base: "https://www.last.fm/", query: "https://www.last.fm/search?q={q}"},
+				lut: {base: "https://lutris.net/", query: "https://lutris.net/games?q={q}"},
+				m: {base: "https://wego.here.com/", query: "https://wego.here.com/search/{q}"},
+				mac: {base: "https://macvendors.com/", query: "https://api.macvendors.com/{q}"},
+				man: {base: "https://man.archlinux.org/", query: "https://man.archlinux.org/search?go=Go&q={q}"},
+				mb: {base: "https://musicbrainz.org/", query: "https://musicbrainz.org/search?type=artist&limit=100&method=indexed&query={q}"},
+				mx: {base: "https://mxtoolbox.com/SuperTool.aspx", query: "https://mxtoolbox.com/SuperTool.aspx?action={q}"},
+				nitter: {base: "https://nitter.net/", query: "https://nitter.net/search?f=users&q={q}"},
+				nix: {base: "https://nixos.org/", query: "https://search.nixos.org/packages?query={q}"},
+				nixo: {base: "https://search.nixos.org/options", query: "https://search.nixos.org/options?query={q}"},
+				no: {base: "https://enno.dict.cc/", query: "https://enno.dict.cc/?s={q}"},
+				notes: {base: "https://notes.minskio.co.uk/"},
+				nyaa: {base: "https://nyaa.si/", query: "https://nyaa.si/?s=seeders&o=desc&q={q}"},
+				obt: {base: "https://apps.obtainium.imranr.dev/", query: "https://apps.obtainium.imranr.dev/apps?q={q}"},
+				osm: {base: "https://www.openstreetmap.org/", query: "https://www.openstreetmap.org/search?query={q}"},
+				osrs: {base: "https://oldschool.runescape.wiki/", query: "https://oldschool.runescape.wiki/?title=Special%3ASearch&search={q}"},
+				pass: {base: "https://pass.minskio.co.uk/"},
+				pay: {base: "https://12ft.io/", query: "https://12ft.io/{q}"},
+				pc: {base: "https://pcgamingwiki.com/w/index.php", query: "https://pcgamingwiki.com/w/index.php?title=Special:Search&search={q}"},
+				pix: {base: "https://www.pixnoy.com/", query: "https://www.pixnoy.com/profile/{q}/"},
+				play: {base: "https://play.google.com/store/", query: "https://play.google.com/store/search?c=apps&q={q}"},
+				proton: {base: "https://protondb.com/explore", query: "https://protondb.com/search?q={q}"},
+				ps3: {base: "https://rpcs3.net/", query: "https://rpcs3.net/compatibility?g={q}#jump"},
+				rfc: {base: "https://datatracker.ietf.org/", query: "https://datatracker.ietf.org/doc/search?rfcs=on&name={q}"},
+				rs3: {base: "https://runescape.wiki/", query: "https://runescape.wiki/?title=Special%3ASearch&go=Go&search={q}"},
+				rshs: {base: "https://secure.runescape.com/m=hiscore_oldschool/", query: "https://secure.runescape.com/m=hiscore_oldschool/hiscorepersonal?user1={q}"},
+				rss: {base: "https://rss.minskio.co.uk/"},
+				rt: {base: "https://www.rottentomatoes.com/", query: "https://www.rottentomatoes.com/search/?search={q}"},
+				s: {base: "https://store.steampowered.com/", query: "https://store.steampowered.com/search/?term={q}"},
+				sc: {base: "https://github.com/koalaman/shellcheck/", query: "https://github.com/koalaman/shellcheck/wiki/{q}"},
+				skey: {base: "https://store.steampowered.com/", query: "https://store.steampowered.com/account/registerkey?key={q}"},
+				spot: {base: "https://open.spotify.com/", query: "https://open.spotify.com/search/{q}"},
+				srx: {base: "https://searx.be/", query: "https://searx.be/?q={q}"},
+				ss: {base: "https://steamspy.com/", query: "https://steamspy.com/search.php?s={q}"},
+				st: {base: "https://www.startpage.com/", query: "https://www.startpage.com/do/metasearch.pl?query={q}"},
+				svg: {base: "https://freesvgicons.com/", query: "https://freesvgicons.com/search?q={q}&collectionId=fluent"},
+				t: {base: "https://tineye.com/", query: "https://tineye.com/parse?url={q}"},
+				tm: {base: "https://www.themoviedb.org/", query: "https://www.themoviedb.org/search?query={q}"},
+				tmc: {base: "https://login.themilesconsultancy.com/Driver/TripSummary.aspx"},
+				tmt: {base: "https://www.themoviedb.org/", query: "https://www.themoviedb.org/search/tv?query={q}"},
+				todo: {base: "https://todo.minskio.co.uk/"},
+				tr: {base: "https://translate.google.com/", query: "https://translate.google.com/?sl=auto&tl=en&text={q}"},
+				track: {base: "https://www.royalmail.com/track-your-item", query: "https://www.royalmail.com/track-your-item#/tracking-results/{q}"},
+				tv: {base: "https://www.thetvdb.com/", query: "https://www.thetvdb.com/search?query={q}"},
+				tvt: {base: "https://tvtropes.org/", query: "https://tvtropes.org/pmwiki/search_result.php?q={q}"},
+				ud: {base: "https://www.urbandictionary.com/", query: "https://www.urbandictionary.com/define.php?term={q}"},
+				ujs: {base: "https://greasyfork.org/en/scripts", query: "https://greasyfork.org/en/scripts?q={q}"},
+				valid: {base: "https://validator.w3.org/nu/", query: "https://validator.w3.org/nu/?doc={q}"},
+				vhs: {base: "https://vidyaplace.org/highscores", query: "https://vidyaplace.org/highscores?player={q}"},
+				w3c: {base: "https://validator.w3.org/", query: "https://validator.w3.org/nu/?doc={q}"},
+				w3w: {base: "https://what3words.com/",query: "https://what3words.com/{q}"},
+				w: {base: "https://en.wikipedia.org/w/index.php", query: "https://en.wikipedia.org/w/index.php?title=Special:Search&search={q}"},
+				wa: {base: "https://www.wolframalpha.com/", query: "https://www.wolframalpha.com/input/?i={q}"},
+				whois: {base: "https://whois.gandi.net/", query: "https://whois.gandi.net/en/results?search={q}"},
+				wikt: {base: "https://en.wiktionary.org/w/index.php", query: "https://en.wiktionary.org/w/index.php?title=Special:Search&search={q}"},
+				wiktno: {base: "https://no.wiktionary.org/w/index.php", query: "https://no.wiktionary.org/w/index.php?title=Special:Search&search={q}"},
+				wine: {base: "https://www.winehq.org/",query: "https://www.winehq.org/search?q={q}"},
+				wno: {base: "https://no.wikipedia.org/w/index.php",query: "https://no.wikipedia.org/w/index.php?title=Special:Search&search={q}"},
+				y: {base: "https://www.youtube.com/",query: "https://www.youtube.com/results?search_query={q}"}
+				// sort:end
+			};
 
-      const input = document.getElementById("queryInput");
-      const bookmarkList = document.getElementById("bookmarkList");
-      const predictionDisplay = document.getElementById("prediction");
+			const input = document.getElementById("queryInput");
+			const bookmarkList = document.getElementById("bookmarkList");
+			const predictionDisplay = document.getElementById("prediction");
 
-      let filteredBookmarks = [...bookmarks];
-      let selectedBookmarkIndex = -1;
+			let filteredBookmarks = [...bookmarks];
+			let selectedBookmarkIndex = -1;
 
-      function renderBookmarks() {
-      bookmarkList.innerHTML = "";
-      filteredBookmarks.forEach((bm, index) => {
-      const li = document.createElement("li");
-      li.textContent = bm.name;
-      if (index === selectedBookmarkIndex) {
-        li.classList.add("highlight");
-        // Scroll the selected item into view
-        setTimeout(() => li.scrollIntoView({ block: "nearest", behavior: "smooth" }), 0);
-      }
-      li.addEventListener("click", () => {
-        window.open(bm.url, "_self");
-      });
-      bookmarkList.appendChild(li);
-      });
+			function renderBookmarks() {
+				bookmarkList.innerHTML = "";
+				filteredBookmarks.forEach((bm, index) => {
+					const li = document.createElement("li");
+					li.textContent = bm.name;
+					if (index === selectedBookmarkIndex) {
+						li.classList.add("highlight");
+						// Scroll the selected item into view
+						setTimeout(() => li.scrollIntoView({ block: "nearest", behavior: "smooth" }), 0);
+					}
+					li.addEventListener("click", () => {
+						window.open(bm.url, "_self");
+					});
+					bookmarkList.appendChild(li);
+				});
 
-      bookmarkList.style.display = filteredBookmarks.length === 0 ? "none" : "block";
-      }
+				bookmarkList.style.display = filteredBookmarks.length === 0 ? "none" : "block";
+			}
 
-      function filterBookmarks(query) {
-        selectedBookmarkIndex = -1;
-        const lower = query.toLowerCase();
-        filteredBookmarks = lower === ""
-          ? [...bookmarks]
-          : bookmarks.filter(b => b.name.toLowerCase().includes(lower));
-        renderBookmarks();
-      }
+			function filterBookmarks(query) {
+				selectedBookmarkIndex = -1;
+				const lower = query.toLowerCase();
+				filteredBookmarks = lower === ""
+					? [...bookmarks]
+					: bookmarks.filter(b => b.name.toLowerCase().includes(lower));
+				renderBookmarks();
+			}
 
-      function runCommand(prefix, args) {
-        const cmd = commandMap[prefix];
-        if (!cmd) return;
-        const url = args.length === 0
-          ? cmd.base
-          : cmd.query.replace("{q}", encodeURIComponent(args.join(" ")));
-        window.open(url, "_self");
-      }
+			function runCommand(prefix, args) {
+				const cmd = commandMap[prefix];
+				if (!cmd) return;
+				const url = args.length === 0
+					? cmd.base
+					: cmd.query.replace("{q}", encodeURIComponent(args.join(" ")));
+				window.open(url, "_self");
+			}
 
-      function hintCommand(prefix, args) {
-        const cmd = commandMap[prefix];
-        if (!cmd) return "";
-        return args.length === 0
-          ? cmd.base
-          : cmd.query.replace("{q}", encodeURIComponent(args.join(" ")));
-      }
+			function hintCommand(prefix, args) {
+				const cmd = commandMap[prefix];
+				if (!cmd) return "";
+				return args.length === 0
+					? cmd.base
+					: cmd.query.replace("{q}", encodeURIComponent(args.join(" ")));
+			}
 
-      function handleCommand(inputValue) {
-        const parts = inputValue.trim().split(" ");
-        const prefix = parts[0].toLowerCase();
-        const args = parts.slice(1);
+			function handleCommand(inputValue) {
+				const parts = inputValue.trim().split(" ");
+				const prefix = parts[0].toLowerCase();
+				const args = parts.slice(1);
 
-        if (commandMap[prefix]) {
-          runCommand(prefix, args);
-        } else {
-          const query = encodeURIComponent(inputValue);
-          window.open(`https://start.duckduckgo.com/?q=${query}`, "_self");
-        }
-      }
+				if (commandMap[prefix]) {
+					runCommand(prefix, args);
+				} else {
+					const query = encodeURIComponent(inputValue);
+					window.open(`https://start.duckduckgo.com/?q=${query}`, "_self");
+				}
+			}
 
-      function updatePrediction(inputValue) {
-        const [prefix, ...args] = inputValue.trim().split(" ");
-        predictionDisplay.textContent = commandMap[prefix?.toLowerCase()]
-          ? hintCommand(prefix.toLowerCase(), args)
-          : "";
-        }
+			function updatePrediction(inputValue) {
+				const [prefix, ...args] = inputValue.trim().split(" ");
+				predictionDisplay.textContent = commandMap[prefix?.toLowerCase()]
+					? hintCommand(prefix.toLowerCase(), args)
+					: "";
+			}
 
-      function normalizeInput(raw) {
-        const spaceIndex = raw.indexOf(" ");
-        if (spaceIndex === -1) return raw.replace(/'/g, "");
-        return raw.slice(0, spaceIndex).replace(/'/g, "") + raw.slice(spaceIndex);
-      }
+			function normalizeInput(raw) {
+				const spaceIndex = raw.indexOf(" ");
+				if (spaceIndex === -1) return raw.replace(/'/g, "");
+					return raw.slice(0, spaceIndex).replace(/'/g, "") + raw.slice(spaceIndex);
+			}
 
-      input.addEventListener("input", (e) => {
-        const value = normalizeInput(e.target.value);
-        filterBookmarks(value);
-        updatePrediction(value);
-      });
+			input.addEventListener("input", (e) => {
+				const value = normalizeInput(e.target.value);
+				filterBookmarks(value);
+				updatePrediction(value);
+			});
 
-      input.addEventListener("keydown", (e) => {
-      if (e.key === "Tab") {
-      e.preventDefault();
-      if (filteredBookmarks.length > 0) {
-      if (e.shiftKey) {
-        selectedBookmarkIndex = (selectedBookmarkIndex - 1 + filteredBookmarks.length) % filteredBookmarks.length;
-      } else {
-        selectedBookmarkIndex = (selectedBookmarkIndex + 1) % filteredBookmarks.length;
-      }
-      renderBookmarks();
-      }
-      }
-      else if (e.key === "ArrowDown") {
-          e.preventDefault();
-          if (filteredBookmarks.length > 0) {
-            selectedBookmarkIndex = (selectedBookmarkIndex + 1) % filteredBookmarks.length;
-            renderBookmarks();
-          }
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          if (filteredBookmarks.length > 0) {
-            selectedBookmarkIndex = (selectedBookmarkIndex - 1 + filteredBookmarks.length) % filteredBookmarks.length;
-            renderBookmarks();
-          }
-        } else if (e.key === "Enter") {
-          if (selectedBookmarkIndex >= 0) {
-            window.open(filteredBookmarks[selectedBookmarkIndex].url, "_self");
-          } else {
-            handleCommand(normalizeInput(input.value));
-          }
-        } else if (e.key === "Escape") {
-          input.value = "";
-          predictionDisplay.textContent = "";
-          filterBookmarks("");
-        }
-      });
+			input.addEventListener("keydown", (e) => {
+				if (e.key === "Tab") {
+					e.preventDefault();
+					if (filteredBookmarks.length > 0) {
+						if (e.shiftKey) {
+							selectedBookmarkIndex = (selectedBookmarkIndex - 1 + filteredBookmarks.length) % filteredBookmarks.length;
+						} else {
+							selectedBookmarkIndex = (selectedBookmarkIndex + 1) % filteredBookmarks.length;
+						}
+						renderBookmarks();
+					}
+				}
+				else if (e.key === "ArrowDown") {
+					e.preventDefault();
+					if (filteredBookmarks.length > 0) {
+						selectedBookmarkIndex = (selectedBookmarkIndex + 1) % filteredBookmarks.length;
+						renderBookmarks();
+					}
+				} else if (e.key === "ArrowUp") {
+					e.preventDefault();
+					if (filteredBookmarks.length > 0) {
+						selectedBookmarkIndex = (selectedBookmarkIndex - 1 + filteredBookmarks.length) % filteredBookmarks.length;
+						renderBookmarks();
+					}
+				} else if (e.key === "Enter") {
+					if (selectedBookmarkIndex >= 0) {
+						window.open(filteredBookmarks[selectedBookmarkIndex].url, "_self");
+					} else {
+						handleCommand(normalizeInput(input.value));
+					}
+				} else if (e.key === "Escape") {
+					input.value = "";
+					predictionDisplay.textContent = "";
+					filterBookmarks("");
+				}
+			});
 
-      // Initial load
-      filterBookmarks("");
-      function formatDateTime(date) {
-      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+			// Initial load
+			filterBookmarks("");
+			function formatDateTime(date) {
+				const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+				const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-      const dayName = days[date.getDay()];
-      const day = date.getDate();
-      const month = months[date.getMonth()];
-      const hours = String(date.getHours()).padStart(2, '0');
-      const minutes = String(date.getMinutes()).padStart(2, '0');
+				const dayName = days[date.getDay()];
+				const day = date.getDate();
+				const month = months[date.getMonth()];
+				const hours = String(date.getHours()).padStart(2, '0');
+				const minutes = String(date.getMinutes()).padStart(2, '0');
 
-      const getOrdinal = (n) => {
-      if (n > 3 && n < 21) return "th";
-      switch (n % 10) {
-      case 1: return "st";
-      case 2: return "nd";
-      case 3: return "rd";
-      default: return "th";
-      }
-      };
+				const getOrdinal = (n) => {
+					if (n > 3 && n < 21) return "th";
+					switch (n % 10) {
+						case 1: return "st";
+						case 2: return "nd";
+						case 3: return "rd";
+						default: return "th";
+					}
+				};
 
-      return `${dayName} ${day}${getOrdinal(day)} ${month}, ${hours}:${minutes}`;
-      }
+				return `${dayName} ${day}${getOrdinal(day)} ${month}, ${hours}:${minutes}`;
+			}
 
-      function updateDateTime() {
-      const now = new Date();
-      document.getElementById("datetime-text").textContent = formatDateTime(now);
-      }
+			function updateDateTime() {
+				const now = new Date();
+				document.getElementById("datetime-text").textContent = formatDateTime(now);
+			}
 
-      setInterval(updateDateTime, 60000);
-      updateDateTime();
+			setInterval(updateDateTime, 60000);
+			updateDateTime();
 
-    </script>
-  </body>
+		</script>
+	</body>
 </html>
